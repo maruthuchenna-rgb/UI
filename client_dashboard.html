@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard - Stackly</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Custom Scripts & Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .font-syne { font-family: 'Syne', sans-serif; }
+        .font-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#F8F9FA] text-[#0D0B0A] font-sans min-h-screen flex overflow-hidden relative">
+
+    <!-- Sidebar Overlay (mobile only) -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/55 z-30 hidden lg:hidden transition-opacity duration-300"></div>
+
+    <!-- SIDEBAR PANEL (Left, fixed) -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-[#0D0B0A] text-white flex flex-col justify-between h-screen transition-transform duration-300 transform -translate-x-full lg:translate-x-0 lg:static lg:flex-shrink-0 shadow-2xl">
+        <!-- Sidebar Top -->
+        <div class="p-6 space-y-8 overflow-y-auto max-h-[calc(100vh-140px)]">
+            <!-- Logo -->
+            <a href="index.html" class="block">
+                <img src="stackly1.webp" alt="Stackly Logo" class="h-8 w-auto object-contain brightness-0 invert" />
+            </a>
+
+            <!-- Navigation options list -->
+            <nav class="space-y-1.5 pt-4">
+                <span class="block text-[8px] font-extrabold uppercase tracking-widest text-neutral-500 mb-2">Client Portal</span>
+                
+                <div class="space-y-1.5">
+                    <button onclick="switchTab('client-overview')" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-left bg-[#5D72D2] text-white transition-all" data-target="client-overview">
+                        <span>📊 Overview</span>
+                    </button>
+                    <button onclick="switchTab('client-projects')" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-left text-gray-400 hover:text-white hover:bg-neutral-900 transition-all" data-target="client-projects">
+                        <span>📁 Projects</span>
+                    </button>
+                    <button onclick="switchTab('client-deliverables')" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-left text-gray-400 hover:text-white hover:bg-neutral-900 transition-all" data-target="client-deliverables">
+                        <span>📦 Deliverables</span>
+                    </button>
+                    <button onclick="switchTab('client-billing')" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-left text-gray-400 hover:text-white hover:bg-neutral-900 transition-all" data-target="client-billing">
+                        <span>💳 Invoices</span>
+                    </button>
+                    <button onclick="switchTab('client-briefs')" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-left text-gray-400 hover:text-white hover:bg-neutral-900 transition-all" data-target="client-briefs">
+                        <span>✉️ Brief & Messages</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Sidebar Bottom Profile / Logout -->
+        <div class="p-6 border-t border-neutral-900 space-y-4">
+            <div class="flex items-center space-x-3">
+                <img class="w-8 h-8 rounded-full border border-neutral-800 object-cover" src="assets/images/Avatar1.webp" alt="Profile">
+                <div class="space-y-0.5 truncate">
+                    <p id="profileName" class="text-xs font-bold uppercase text-white truncate">John Miller</p>
+                    <p id="profileEmail" class="text-[9px] font-medium text-gray-500 truncate">john@stackly.com</p>
+                </div>
+            </div>
+            <a href="login.html" class="w-full text-center block bg-red-950/20 border border-red-900/30 text-red-400 hover:bg-red-900/10 px-4 py-2.5 rounded-xl text-[10px] font-extrabold uppercase tracking-widest transition-colors duration-200">
+                Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- CONTENT DISPLAY AREA (Right, flexible, scrollable) -->
+    <main class="flex-grow h-screen overflow-y-auto p-8 sm:p-12">
+        
+        <!-- Mobile Header Bar -->
+        <div class="flex lg:hidden items-center justify-between bg-white border-b border-neutral-200 px-6 py-4 -mx-8 sm:-mx-12 -mt-8 sm:-mt-12 mb-8 shadow-sm">
+            <button onclick="toggleSidebar()" class="text-[#0D0B0A] focus:outline-none" aria-label="Toggle Sidebar">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+            <a href="index.html">
+                <img src="stackly1.webp" alt="Stackly Logo" class="h-6 w-auto object-contain" />
+            </a>
+            <div class="w-6"></div>
+        </div>
+
+        
+        <!-- Header welcome panel -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+            <div>
+                <span id="breadcrumb" class="text-[9px] font-extrabold uppercase tracking-widest text-[#5D72D2]">Client Portal / Overview</span>
+                <h1 id="dashboardTitle" class="font-syne text-3xl font-extrabold uppercase text-[#0D0B0A] tracking-tight mt-1">Overview</h1>
+            </div>
+            
+            <div class="flex items-center space-x-3 bg-white border border-neutral-200/60 px-4 py-2 rounded-2xl shadow-sm text-xs font-bold">
+                <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></span>
+                <span class="uppercase tracking-wider text-neutral-600">Client Portal Active</span>
+            </div>
+        </div>
+
+        <!-- 1. CLIENT OVERVIEW -->
+        <section id="client-overview" class="content-panel space-y-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white border border-neutral-200/60 rounded-2xl p-6 shadow-sm">
+                    <span class="text-[9px] font-extrabold uppercase tracking-widest text-neutral-400 block">Total Budget Spent</span>
+                    <p class="font-syne text-3xl font-extrabold text-[#0D0B0A] mt-2">$12,500</p>
+                    <span class="text-[10px] text-green-500 font-bold block mt-1">✓ Escrow Funded</span>
+                </div>
+                <div class="bg-white border border-neutral-200/60 rounded-2xl p-6 shadow-sm">
+                    <span class="text-[9px] font-extrabold uppercase tracking-widest text-neutral-400 block">Active Workspace</span>
+                    <p class="font-syne text-3xl font-extrabold text-[#0D0B0A] mt-2">1 Project</p>
+                    <span class="text-[10px] text-[#5D72D2] font-bold block mt-1">Zenith Campaign</span>
+                </div>
+                <div class="bg-white border border-neutral-200/60 rounded-2xl p-6 shadow-sm">
+                    <span class="text-[9px] font-extrabold uppercase tracking-widest text-neutral-400 block">Milestones Met</span>
+                    <p class="font-syne text-3xl font-extrabold text-[#0D0B0A] mt-2">8 / 10</p>
+                    <span class="text-[10px] text-yellow-500 font-bold block mt-1">2 Milestones Reviewing</span>
+                </div>
+                <div class="bg-white border border-neutral-200/60 rounded-2xl p-6 shadow-sm">
+                    <span class="text-[9px] font-extrabold uppercase tracking-widest text-neutral-400 block">Creative Team</span>
+                    <p class="font-syne text-3xl font-extrabold text-[#0D0B0A] mt-2">1 Agency</p>
+                    <span class="text-[10px] text-neutral-400 font-bold block mt-1">John (Senior Lead)</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white border border-neutral-200/60 rounded-3xl p-8 shadow-sm space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-syne text-sm font-bold uppercase tracking-wider text-[#0D0B0A]">Zenith App Campaign Status</h3>
+                            <span class="text-xs font-extrabold text-[#5D72D2]">85% Complete</span>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed">
+                            Design stage is currently 85% complete. High fidelity layout mocks have been shared for feedback on screens 1-8. Wireframes and design system structures are fully approved.
+                        </p>
+                        <div class="w-full bg-neutral-100 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-[#5D72D2] h-full rounded-full" style="width: 85%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-neutral-200/60 rounded-3xl p-8 shadow-sm space-y-4">
+                        <h3 class="font-syne text-sm font-bold uppercase tracking-wider text-[#0D0B0A]">Team Activity Logs</h3>
+                        <div class="space-y-4 text-xs font-semibold text-[#0D0B0A]">
+                            <div class="flex items-start space-x-3">
+                                <span class="bg-green-100 text-green-700 rounded-full w-5 h-5 flex items-center justify-center text-[9px]">✓</span>
+                                <div>
+                                    <p>John Miller approved <span class="text-[#5D72D2]">Zenith logo vectors</span></p>
+                                    <span class="text-[9px] text-gray-400 font-medium">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <span class="bg-blue-100 text-blue-700 rounded-full w-5 h-5 flex items-center justify-center text-[9px]">✍</span>
+                                <div>
+                                    <p>John (Designer) uploaded <span class="text-[#5D72D2]">zenith-home-mockup.png</span></p>
+                                    <span class="text-[9px] text-gray-400 font-medium">5 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <span class="bg-purple-100 text-purple-700 rounded-full w-5 h-5 flex items-center justify-center text-[9px]">⚙</span>
+                                <div>
+                                    <p>Shruti Sinha updated design system assets palette</p>
+                                    <span class="text-[9px] text-gray-400 font-medium">1 day ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-neutral-200/60 rounded-3xl p-8 shadow-sm space-y-6">
+                    <h3 class="font-syne text-sm font-bold uppercase tracking-wider text-[#0D0B0A]">Notifications</h3>
+                    <div class="space-y-4">
+                        <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-2xl space-y-2">
+                            <h4 class="text-xs font-bold text-yellow-800 uppercase">Review Required</h4>
+                            <p class="text-[10px] text-yellow-700 font-semibold leading-relaxed">
+                                Zenith wireframes dashboard revisions need client approval to finalize.
+                            </p>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 p-4 rounded-2xl space-y-2">
+                            <h4 class="text-xs font-bold text-blue-800 uppercase">Upcoming Invoice</h4>
+                            <p class="text-[10px] text-blue-700 font-semibold leading-relaxed">
+                                Milestone #4 Payment ($3,000) will release automatically upon approval of vectors.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CLIENT PROJECTS -->
+        <section id="client-projects" class="content-panel space-y-6 hidden">
+            <div class="bg-white border border-neutral-200/60 rounded-3xl p-8 shadow-sm space-y-6">
+                <div class="flex justify-between items-center border-b border-neutral-100 pb-4">
+                    <h3 class="font-syne text-lg font-bold uppercase tracking-wider text-[#0D0B0A]">Your Campaign Directory</h3>
+                    <span class="text-xs text-neutral-400 font-bold">Showing 2 Active Campaigns</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border border-neutral-200/60 bg-neutral-50/50 rounded-2xl p-6 space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-bold text-base text-[#0D0B0A] uppercase">Zenith Mobile Design</h4>
+                                <p class="text-[10px] text-[#5D72D2] font-bold uppercase tracking-wider mt-0.5">Fintech Mobile App</p>
+                            </div>
+                            <span class="bg-[#5D72D2]/10 text-[#5D72D2] text-[9px] font-extrabold uppercase px-3 py-1 rounded-full">ACTIVE</span>
+                        </div>
+                        <div class="space-y-2 text-xs font-semibold text-[#0D0B0A]">
+                            <div class="flex justify-between">
+                                <span class="text-neutral-400">Total Milestones:</span>
+                                <span>10 Modules</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-neutral-400">Current Milestone:</span>
+                                <span class="text-[#5D72D2]">High Fidelity Layout Design</span>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[10px] font-bold text-neutral-400">
+                                <span>Overall Completion</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="w-full bg-neutral-100 h-2 rounded-full overflow-hidden">
+                                <div class="bg-[#5D72D2] h-full" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border border-neutral-200/60 bg-neutral-50/50 rounded-2xl p-6 space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-bold text-base text-[#0D0B0A] uppercase">Lumio Branding assets</h4>
+                                <p class="text-[10px] text-green-500 font-bold uppercase tracking-wider mt-0.5">Brand Identity Kit</p>
+                            </div>
+                            <span class="bg-green-100 text-green-700 text-[9px] font-extrabold uppercase px-3 py-1 rounded-full">COMPLETED</span>
+                        </div>
+                        <div class="space-y-2 text-xs font-semibold text-[#0D0B0A]">
+                            <div class="flex justify-between">
+                                <span class="text-neutral-400">Total Milestones:</span>
+                                <span>5 Modules</span>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[10px] font-bold text-neutral-400">
+                                <span>Overall Completion</span>
+                                <span>100%</span>
+                            </div>
+                            <div class="w-full bg-neutral-100 h-2 rounded-full overflow-hidden">
+                                <div class="bg-green-500 h-full" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CLIENT DELIVERABLES -->
+        <section id="client-deliverables" class="content-panel space-y-6 hidden">
+            <div class="bg-white border border-neutral-200/60 rounded-3xl p-8 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-neutral-100 pb-4">
+                    <h3 class="font-syne text-lg font-bold uppercase tracking-wider text-[#0D0B0A]">Deliverable Files</h3>
+                </div>
+                <table class="w-full text-left text-xs text-neutral-500 font-semibold border-collapse">
+                    <thead>
+                        <tr class="border-b border-neutral-200 text-[#0D0B0A] uppercase tracking-wider text-[10px]">
+                            <th class="py-3">File Name</th>
+                            <th class="py-3">Project</th>
+                            <th class="py-3">Upload Date</th>
+                            <th class="py-3">Size</th>
+                            <th class="py-3 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-neutral-100 text-[#0D0B0A]">
+                        <tr>
+                            <td class="py-4 font-bold">zenith-home-mockup.png</td>
+                            <td class="py-4 text-neutral-400 font-bold uppercase tracking-wider text-[10px]">Zenith Mobile</td>
+                            <td class="py-4">Aug 25, 2026</td>
+                            <td class="py-4">18.4 MB</td>
+                            <td class="py-4 text-right">
+                                <a href="404.html" class="bg-[#5D72D2] hover:bg-[#4A5BB2] text-white text-[9px] font-extrabold uppercase tracking-widest px-3 py-2 rounded-lg">Download</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 font-bold">branding-assets-guidelines.pdf</td>
+                            <td class="py-4 text-neutral-400 font-bold uppercase tracking-wider text-[10px]">Lumio Brand</td>
+                            <td class="py-4">Aug 22, 2026</td>
+                            <td class="py-4">4.2 MB</td>
+                            <td class="py-4 text-right">
+                                <a href="404.html" class="bg-[#5D72D2] hover:bg-[#4A5BB2] text-white text-[9px] font-extrabold uppercase tracking-widest px-3 py-2 rounded-lg">Download</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. CLIENT BILLING -->
+        <section id="client-billing" class="content-panel space-y-6 hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 bg-white border border-neutral-200/60 rounded-3xl p-8 shadow-sm space-y-6">
+                    <h3 class="font-syne text-lg font-bold uppercase tracking-wider text-[#0D0B0A]">Payment & Invoice Logs</h3>
+                    <table class="w-full text-left text-xs text-neutral-500 font-semibold border-collapse">
+                        <thead>
+                            <tr class="border-b border-neutral-200 text-[#0D0B0A] uppercase tracking-wider text-[10px]">
+                                <th class="py-3">Invoice ID</th>
+                                <th class="py-3">Amount</th>
+                                <th class="py-3">Billing Date</th>
+                                <th class="py-3">Campaign</th>
+                                <th class="py-3 text-right">Receipt</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-neutral-100 text-[#0D0B0A]">
+                            <tr>
+                                <td class="py-4 font-bold">#ST-40912</td>
+                                <td class="py-4 font-bold text-green-500">$4,500.00</td>
+                                <td class="py-4">Aug 10, 2026</td>
+                                <td class="py-4">Zenith App Design</td>
+                                <td class="py-4 text-right">
+                                    <button onclick="alert('PDF receipt downloaded!');" class="border border-neutral-200 hover:border-black text-[9px] font-extrabold uppercase px-2.5 py-1.5 rounded-lg">PDF</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 font-bold">#ST-39851</td>
+                                <td class="py-4 font-bold text-green-500">$8,000.00</td>
+                                <td class="py-4">July 28, 2026</td>
+                                <td class="py-4">Lumio Branding</td>
+                                <td class="py-4 text-right">
+                                    <button onclick="alert('PDF receipt downloaded!');" class="border border-neutral-200 hover:border-black text-[9px] font-extrabold uppercase px-2.5 py-1.5 rounded-lg">PDF</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-white border border-neutral-200/60 rounded-3xl p-8 shadow-sm space-y-6">
+                    <h3 class="font-syne text-sm font-bold uppercase tracking-wider text-[#0D0B0A]">Active Account Credit</h3>
+                    <div class="bg-gradient-to-br from-[#0D0B0A] to-[#201D1C] text-white p-6 rounded-2xl">
+                        <span class="text-[9px] font-extrabold uppercase tracking-widest text-[#5D72D2]">Escrow Balance</span>
+                        <p class="font-syne text-3xl font-extrabold mt-2">$2,500.00</p>
+                    </div>
+                    <a href="404.html" class="block w-full text-center bg-[#5D72D2] hover:bg-[#4A5BB2] text-white text-xs font-bold uppercase tracking-widest py-3 rounded-xl transition-colors duration-200">Add Escrow Funds</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CLIENT BRIEFS -->
+        <section id="client-briefs" class="content-panel space-y-6 hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-7 bg-white border border-neutral-200/60 rounded-3xl p-8 shadow-sm space-y-6">
+                    <h3 class="font-syne text-lg font-bold uppercase tracking-wider text-[#0D0B0A]">Submit Campaign Brief</h3>
+                    <form class="space-y-4" onsubmit="event.preventDefault(); alert('Brief shared!');">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="space-y-1">
+                                <label class="block text-[9px] font-extrabold uppercase tracking-widest text-neutral-400">Project title</label>
+                                <input type="text" placeholder="e.g. Zenith Redesign" class="w-full bg-neutral-50 border border-neutral-200 px-4 py-3 text-xs rounded-xl">
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-[9px] font-extrabold uppercase tracking-widest text-neutral-400">Details</label>
+                            <textarea rows="4" class="w-full bg-neutral-50 border border-neutral-200 px-4 py-3 text-xs rounded-xl resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="bg-[#0D0B0A] hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-widest px-6 py-3.5 rounded-xl">Submit Brief</button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-5 bg-white border border-neutral-200/60 rounded-3xl p-8 shadow-sm space-y-6">
+                    <h3 class="font-syne text-sm font-bold uppercase tracking-wider text-[#0D0B0A]">Brief Status Logs</h3>
+                    <div class="space-y-4">
+                        <div class="bg-neutral-50 border border-neutral-200 p-4 rounded-xl flex justify-between items-center">
+                            <div>
+                                <h4 class="text-xs font-bold text-[#0D0B0A] uppercase">Zenith wireframe updates</h4>
+                            </div>
+                            <span class="bg-yellow-100 text-yellow-700 text-[9px] font-extrabold uppercase px-2.5 py-1 rounded-full">Reviewing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function switchTab(targetId) {
+            const panels = document.querySelectorAll('.content-panel');
+            panels.forEach(p => p.classList.add('hidden'));
+            document.getElementById(targetId).classList.remove('hidden');
+
+            const cleanTitle = targetId.split('-')[1].toUpperCase();
+            document.getElementById('breadcrumb').innerText = `Client Portal / ${cleanTitle}`;
+            document.getElementById('dashboardTitle').innerText = cleanTitle;
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                const targetAttr = btn.getAttribute('data-target');
+                if (targetAttr === targetId) {
+                    btn.className = "tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-left bg-[#5D72D2] text-white transition-all";
+                } else {
+                    btn.className = "tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-left text-gray-400 hover:text-white hover:bg-neutral-900 transition-all";
+                }
+            });
+
+            // Close sidebar on mobile
+            if (window.innerWidth < 1024) {
+                const sidebar = document.getElementById('sidebar');
+                const overlay = document.getElementById('sidebarOverlay');
+                if (sidebar && overlay) {
+                    sidebar.classList.add('-translate-x-full');
+                    overlay.classList.add('hidden');
+                }
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar && overlay) {
+                sidebar.classList.toggle('-translate-x-full');
+                overlay.classList.toggle('hidden');
+            }
+        }
+
+        // Populate profile from localStorage
+        document.getElementById('profileName').innerText = localStorage.getItem('userName') || 'John Miller';
+        document.getElementById('profileEmail').innerText = localStorage.getItem('userEmail') || 'john@stackly.com';
+    </script>
+
+</body>
+</html>

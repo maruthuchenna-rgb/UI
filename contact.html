@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me - John UI/UX Designer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Custom Scripts & Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .font-syne { font-family: 'Syne', sans-serif; }
+        .font-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-white text-[#0D0B0A] font-sans overflow-x-hidden">
+
+    <!-- HEADER / NAVIGATION (Purple background) -->
+    <header class="w-full bg-[#5D72D2] text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex justify-between items-center">
+            <!-- Logo on Left -->
+            <a href="index.html" class="flex items-center">
+                <img src="stackly1.webp" alt="Stackly Logo" class="h-10 md:h-12 w-auto object-contain brightness-0 invert" />
+            </a>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden md:flex items-center space-x-10 text-sm font-medium text-white/90">
+                <a href="index.html#home" class="hover:text-white transition-colors duration-200">Home</a>
+                <a href="about.html" class="hover:text-white transition-colors duration-200">About Us</a>
+                <a href="blog.html" class="hover:text-white transition-colors duration-200">Blogs</a>
+                <a href="projects.html" class="hover:text-white transition-colors duration-200">Projects</a>
+                <a href="contact.html" class="hover:text-white transition-colors duration-200 border-b-2 border-white pb-1">Contact</a>
+            </nav>
+            
+            <!-- User Actions (Desktop) -->
+            <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                <a href="login.html" class="text-white/95 hover:text-white transition-colors duration-200">Login</a>
+                <a href="signup.html" class="border border-white/60 hover:border-white hover:bg-white/10 text-white px-6 py-2.5 rounded-full transition-all duration-300 transform hover:scale-105">Sign up</a>
+            </div>
+
+            <!-- Mobile: Sign up + Hamburger -->
+            <div class="flex md:hidden items-center gap-3">
+                <a href="signup.html" class="border border-white/60 text-white px-4 py-2 rounded-full text-xs font-semibold tracking-wide">Sign up</a>
+                <button class="mobile-menu-btn text-white" id="mobileMenuBtn" aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    <!-- Mobile Nav Panel -->
+    <div class="mobile-nav-panel nav-purple" id="mobileNavPanel">
+        <nav>
+            <a href="index.html#home">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="blog.html">Blogs</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+        <div class="mobile-panel-actions">
+            <a href="login.html" class="login-link" style="background:rgba(255,255,255,0.15); color:rgba(255,255,255,0.9);">Login</a>
+            <a href="signup.html" style="background:white; color:#5D72D2;">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- TITLE SECTION -->
+    <main class="w-full max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+            <!-- Left Header -->
+            <div class="space-y-4">
+                <span class="text-xs tracking-[0.2em] font-extrabold uppercase text-gray-500">JOHN ®</span>
+                <h1 class="font-syne text-4xl sm:text-5xl md:text-8xl font-extrabold tracking-tighter leading-none text-[#0D0B0A] uppercase">
+                    CONTACT ME
+                </h1>
+            </div>
+            
+            <!-- Right Meta -->
+            <div class="md:text-right font-semibold text-xs tracking-wider uppercase text-gray-400 pb-2 flex items-center gap-2">
+                <span>©2026</span>
+                <span class="text-gray-300">|</span>
+                <span>(Scroll to Explore)</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- GET IN TOUCH DETAILS SECTION -->
+    <section class="bg-white text-[#0D0B0A] pb-24 border-t border-neutral-100">
+        <div class="max-w-7xl mx-auto px-6 pt-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Info Text & Button -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-block bg-neutral-100 text-gray-500 text-[10px] tracking-[0.2em] font-extrabold uppercase px-3 py-1 rounded">
+                        READY TO START?
+                    </span>
+                    <h2 class="font-syne text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-none uppercase">
+                        GET IN<br>TOUCH
+                    </h2>
+                    
+                    <div class="pt-4 flex">
+                        <a href="404.html" class="group flex items-center bg-[#EAEAEA] hover:bg-neutral-200 text-[#0D0B0A] font-bold text-xs sm:text-sm tracking-wider uppercase pl-6 pr-1 py-1 rounded flex items-center transition-all">
+                            <span class="mr-6">BOOK A CALL</span>
+                            <span class="bg-[#5D72D2] text-white p-2.5 rounded text-[8px] flex items-center justify-center w-8 h-8 transform group-hover:translate-x-1 transition-transform duration-300">
+                                ➔
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right 2x2 Info Grid -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    
+                    <!-- Card 1: Address -->
+                    <div class="bg-neutral-100/80 border border-neutral-200/20 p-8 rounded-2xl flex flex-col justify-between h-48 group cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D72D2]/30 hover:bg-white">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] font-extrabold tracking-wider text-gray-400 uppercase">Address:</span>
+                            <span class="text-neutral-700 transition-colors duration-500 group-hover:text-[#5D72D2]">
+                                <svg class="w-6 h-6 transform group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                                </svg>
+                            </span>
+                        </div>
+                        <h4 class="font-syne text-xs sm:text-sm font-extrabold uppercase text-[#0D0B0A] tracking-wider leading-snug transition-colors duration-300 group-hover:text-[#5D72D2]">
+                            540 PARK PL,<br>NY 11217, USA
+                        </h4>
+                    </div>
+
+                    <!-- Card 2: Open Hours -->
+                    <div class="bg-neutral-100/80 border border-neutral-200/20 p-8 rounded-2xl flex flex-col justify-between h-48 group cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D72D2]/30 hover:bg-white">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] font-extrabold tracking-wider text-gray-400 uppercase">Open Hours:</span>
+                            <span class="text-neutral-700 transition-colors duration-500 group-hover:text-[#5D72D2]">
+                                <svg class="w-6 h-6 transform group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </span>
+                        </div>
+                        <h4 class="font-syne text-xs sm:text-sm font-extrabold uppercase text-[#0D0B0A] tracking-wider leading-snug transition-colors duration-300 group-hover:text-[#5D72D2]">
+                            DAILY: 10 AM – 6 PM
+                        </h4>
+                    </div>
+
+                    <!-- Card 3: Phone -->
+                    <div class="bg-neutral-100/80 border border-neutral-200/20 p-8 rounded-2xl flex flex-col justify-between h-48 group cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D72D2]/30 hover:bg-white">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] font-extrabold tracking-wider text-gray-400 uppercase">Phone:</span>
+                            <span class="text-neutral-700 transition-colors duration-500 group-hover:text-[#5D72D2]">
+                                <svg class="w-6 h-6 transform group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.824-1.802-5.122-4.1-6.924-6.924l1.293-.97a1.242 1.242 0 00.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                                </svg>
+                            </span>
+                        </div>
+                        <h4 class="font-syne text-xs sm:text-sm font-extrabold uppercase text-[#0D0B0A] tracking-wider leading-snug transition-colors duration-300 group-hover:text-[#5D72D2]">
+                            +1 (202) 555-0149
+                        </h4>
+                    </div>
+
+                    <!-- Card 4: Email -->
+                    <div class="bg-neutral-100/80 border border-neutral-200/20 p-8 rounded-2xl flex flex-col justify-between h-48 group cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:border-[#5D72D2]/30 hover:bg-white">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] font-extrabold tracking-wider text-gray-400 uppercase">Email:</span>
+                            <span class="text-neutral-700 transition-colors duration-500 group-hover:text-[#5D72D2]">
+                                <svg class="w-6 h-6 transform group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                                </svg>
+                            </span>
+                        </div>
+                        <h4 class="font-syne text-xs sm:text-sm font-extrabold uppercase text-[#0D0B0A] tracking-wider leading-snug break-all transition-colors duration-300 group-hover:text-[#5D72D2]">
+                            hellomichael@gmail.com
+                        </h4>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- BLACK ACHIEVEMENTS CONTACT FORM SECTION -->
+    <section class="bg-[#0D0B0A] text-white py-24 border-t border-neutral-900">
+        <div class="max-w-7xl mx-auto px-6 space-y-16">
+            
+            <!-- Badge & Header -->
+            <div class="space-y-4">
+                <span class="inline-block bg-neutral-800 text-gray-400 text-[10px] tracking-[0.2em] font-extrabold uppercase px-3 py-1 rounded">
+                    HONORS & AWARDS
+                </span>
+                <h2 class="font-syne text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-none uppercase text-white">
+                    JOHN ®<br>
+                    ACHIEVEMENTS
+                </h2>
+            </div>
+
+            <!-- Form Card Container -->
+            <div class="bg-neutral-900/40 border border-neutral-800/80 p-8 sm:p-12 rounded-[32px] max-w-5xl mx-auto">
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- First Name -->
+                        <div class="space-y-2">
+                            <label class="block text-[9px] font-extrabold uppercase tracking-widest text-neutral-400">@First Name</label>
+                            <input 
+                                type="text" 
+                                placeholder="JOHN" 
+                                required
+                                oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')"
+                                class="w-full bg-[#181615] border border-neutral-800 px-4 py-3.5 text-xs rounded-xl focus:outline-none focus:border-[#5D72D2] text-white placeholder-neutral-500 transition-all"
+                            />
+                        </div>
+                        <!-- Last Name -->
+                        <div class="space-y-2">
+                            <label class="block text-[9px] font-extrabold uppercase tracking-widest text-neutral-400">@Last Name</label>
+                            <input 
+                                type="text" 
+                                placeholder="Smith" 
+                                required
+                                oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')"
+                                class="w-full bg-[#181615] border border-neutral-800 px-4 py-3.5 text-xs rounded-xl focus:outline-none focus:border-[#5D72D2] text-white placeholder-neutral-500 transition-all"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="space-y-2">
+                        <label class="block text-[9px] font-extrabold uppercase tracking-widest text-neutral-400">@Email</label>
+                        <input 
+                            type="email" 
+                            placeholder="john@Stackly.com" 
+                            required
+                            class="w-full bg-[#181615] border border-neutral-800 px-4 py-3.5 text-xs rounded-xl focus:outline-none focus:border-[#5D72D2] text-white placeholder-neutral-500 transition-all"
+                        />
+                    </div>
+
+                    <!-- Message -->
+                    <div class="space-y-2">
+                        <label class="block text-[9px] font-extrabold uppercase tracking-widest text-neutral-400">@Message</label>
+                        <textarea 
+                            rows="5" 
+                            placeholder="John" 
+                            required
+                            class="w-full bg-[#181615] border border-neutral-800 px-4 py-3.5 text-xs rounded-xl focus:outline-none focus:border-[#5D72D2] text-white placeholder-neutral-500 transition-all resize-none"
+                        ></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-4 flex">
+                        <button type="submit" class="group flex items-center bg-[#EAEAEA] hover:bg-neutral-200 text-[#0D0B0A] font-bold text-xs sm:text-sm tracking-wider uppercase pl-6 pr-1 py-1 rounded transition-all">
+                            <span class="mr-6">SUBMIT NOW</span>
+                            <span class="bg-[#5D72D2] text-white p-2.5 rounded text-[8px] flex items-center justify-center w-8 h-8 transform group-hover:translate-x-1 transition-transform duration-300">
+                                ➔
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LET'S CREATE TOGETHER CONTACT BANNER -->
+    <section class="bg-[#F8F9FA] pb-24 md:pb-32 relative z-10">
+        <div class="w-full max-w-7xl mx-auto px-6">
+            <div class="relative rounded-[32px] overflow-hidden min-h-[480px] md:min-h-[540px] flex items-center shadow-2xl">
+                <!-- Background Image (Neon Face Portrait) -->
+                <div class="absolute inset-0">
+                    <img 
+                        src="assets/images/gg.webp" 
+                        alt="Contact neon lighting banner" 
+                        class="w-full h-full object-cover filter brightness-[0.4] "
+                    />
+                    <!-- Subtle dark blue overlay gradient -->
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent"></div>
+                </div>
+
+                <!-- Content Grid -->
+                <div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center px-8 py-12 md:px-12 lg:px-16">
+                    <!-- Left: Floating White Form Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white text-black rounded-2xl overflow-hidden shadow-2xl max-w-sm w-full border border-neutral-100 p-1">
+                            <!-- Logo header -->
+                            <div class="bg-[#5D72D2] text-white py-6 text-center rounded-xl flex flex-col items-center space-y-2">
+                                <img src="stackly1.webp" alt="Stackly Logo" class="h-8 w-auto object-contain brightness-0 invert" />
+                            </div>
+                            
+                            <!-- Form content -->
+                            <form class="p-6 space-y-4">
+                                <h3 class="font-syne text-sm font-bold text-center uppercase tracking-wider text-[#0D0B0A] pb-2">Reach Out to Me</h3>
+                                <div>
+                                    <label class="block text-[9px] font-extrabold uppercase tracking-widest text-gray-500 mb-1">Name</label>
+                                    <input type="text" placeholder="john" required oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '')" class="w-full bg-neutral-50 border border-neutral-200/80 px-3.5 py-2 text-xs rounded focus:outline-none focus:border-[#5D72D2] transition-all">
+                                </div>
+                                <div>
+                                    <label class="block text-[9px] font-extrabold uppercase tracking-widest text-gray-500 mb-1">Email</label>
+                                    <input type="email" placeholder="Stackly.com" required required class="w-full bg-neutral-50 border border-neutral-200/80 px-3.5 py-2 text-xs rounded focus:outline-none focus:border-[#5D72D2] transition-all">
+                                </div>
+                                <div>
+                                    <label class="block text-[9px] font-extrabold uppercase tracking-widest text-gray-500 mb-1">Message</label>
+                                    <textarea placeholder="Your Message" required rows="3" required class="w-full bg-neutral-50 border border-neutral-200/80 px-3.5 py-2 text-xs rounded focus:outline-none focus:border-[#5D72D2] transition-all resize-none"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-[#0D0B0A] hover:bg-neutral-800 text-white font-bold text-xs uppercase tracking-widest py-3 rounded transition-all transform active:scale-95">
+                                    YOUR MESSAGE
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Right: Info column -->
+                    <div class="lg:col-span-7 space-y-6 text-white text-left lg:pl-12">
+                        <span class="inline-block bg-white/10 text-white text-[10px] tracking-[0.2em] font-extrabold uppercase px-3 py-1 rounded">
+                            DESIGN INSIGHTS
+                        </span>
+                        <h2 class="font-syne text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-none uppercase">
+                            LET'S CREATE<br>TOGETHER
+                        </h2>
+                        <div class="space-y-2 pt-4">
+                            <h4 class="text-xs tracking-widest font-extrabold uppercase text-[#5D72D2]">Results Driven Solutions</h4>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed max-w-md">
+                                Refining the design through feedback and testing to ensure the best user experience.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#F8F9FA] text-[#0D0B0A] pt-20 relative z-10 border-t border-neutral-200/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Top Section: Info & Newsletter -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 border-b border-neutral-200 pb-16">
+                <!-- Info Left -->
+                <div class="lg:col-span-7 space-y-8 text-left">
+                    <p class="text-sm sm:text-base text-gray-500 font-semibold leading-relaxed max-w-xl">
+                        Focused on crafting clean and intuitive experiences that blend creativity, usability, and functionality to <strong class="text-[#0D0B0A] font-extrabold">help brands connect</strong> better their users.
+                    </p>
+                    <div class="space-y-1">
+                        <span class="text-[10px] font-bold text-gray-400 tracking-wider">+1 (203) 555-0143</span>
+                        <a href="mailto:info@stackly.com" class="block font-syne text-xl sm:text-2xl font-extrabold text-[#0D0B0A] hover:text-[#5D72D2] transition-colors">
+                            info@stackly.com
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Newsletter Right -->
+                <div class="lg:col-span-5 flex justify-start lg:justify-end">
+                    <div class="bg-white border border-neutral-200/60 p-6 sm:p-8 shadow-md max-w-sm w-full rounded-2xl">
+                        <form onsubmit="event.preventDefault();">
+                            <h3 class="font-bold text-xs uppercase tracking-widest text-[#0D0B0A] mb-4">
+                                Newsletter
+                            </h3>
+                            <input 
+                                type="email" 
+                                required
+                                placeholder="john@stackly.com" 
+                                class="w-full bg-neutral-50 border border-neutral-200 px-3.5 py-2.5 text-xs rounded mb-4 focus:outline-none focus:border-[#5D72D2] transition-all"
+                            />
+                            <button type="submit" class="w-full bg-[#0D0B0A] hover:bg-neutral-800 text-white font-extrabold text-[10px] tracking-widest uppercase py-3 rounded transition-colors duration-200 shadow-md">
+                                YOUR MESSAGE
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Section: Link columns & Logo -->
+            <div class="grid grid-cols-2 md:grid-cols-12 gap-8 py-16 items-center text-left">
+                <!-- Navigation Column -->
+                <div class="md:col-span-2 space-y-4">
+                    <h4 class="font-extrabold text-[10px] tracking-[0.2em] uppercase text-gray-400">
+                        Navigation
+                    </h4>
+                    <ul class="space-y-2 text-xs sm:text-sm font-semibold text-[#0D0B0A]">
+                        <li><a href="index.html#home" class="hover:text-[#5D72D2] transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-[#5D72D2] transition-colors">About Me</a></li>
+                        <li><a href="blog.html" class="hover:text-[#5D72D2] transition-colors">Blogs</a></li>
+                        <li><a href="projects.html" class="hover:text-[#5D72D2] transition-colors">Projects</a></li>
+                        <li><a href="contact.html" class="hover:text-[#5D72D2] transition-colors">Contact</a></li>
+                        <li><a href="404.html" class="hover:text-[#5D72D2] transition-colors">404</a></li>
+                    </ul>
+                </div>
+
+                <!-- Socials Column -->
+                <div class="md:col-span-2 space-y-4">
+                    <h4 class="font-extrabold text-[10px] tracking-[0.2em] uppercase text-gray-400">
+                        Socials
+                    </h4>
+                    <ul class="space-y-2 text-xs sm:text-sm font-semibold text-[#0D0B0A]">
+                        <li>
+                            <a href="404.html" class="inline-flex items-center space-x-1 hover:text-[#5D72D2] transition-colors group">
+                                <span>Dribbble</span>
+                                <span class="text-[9px] transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="404.html" class="inline-flex items-center space-x-1 hover:text-[#5D72D2] transition-colors group">
+                                <span>Behance</span>
+                                <span class="text-[9px] transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="404.html" class="inline-flex items-center space-x-1 hover:text-[#5D72D2] transition-colors group">
+                                <span>LinkedIn</span>
+                                <span class="text-[9px] transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="404.html" class="inline-flex items-center space-x-1 hover:text-[#5D72D2] transition-colors group">
+                                <span>Instagram</span>
+                                <span class="text-[9px] transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Massive Logo Column -->
+                <div class="col-span-2 md:col-span-8 flex justify-start md:justify-end mt-8 md:mt-0">
+                    <a href="index.html" class="inline-block cursor-pointer">
+                        <img 
+                            src="stackly.webp" 
+                            alt="Stackly Logo" 
+                            class="h-32 sm:h-44 md:h-56 lg:h-64 xl:h-72 w-auto object-contain"
+                        />
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Sub-Footer bar -->
+        <div class="bg-[#0D0B0A] py-6 text-center">
+            <p class="text-[9px] font-extrabold tracking-[0.2em] text-gray-500 uppercase">
+                2026 all rights reserved by @stackly
+            </p>
+        </div>
+    </footer>
+<script>
+(function() {
+    var btn = document.getElementById('mobileMenuBtn');
+    var panel = document.getElementById('mobileNavPanel');
+    var overlay = document.getElementById('mobileNavOverlay');
+    if (!btn || !panel || !overlay) return;
+    function openMenu() { btn.classList.add('open'); panel.classList.add('open'); overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeMenu() { btn.classList.remove('open'); panel.classList.remove('open'); overlay.classList.remove('open'); document.body.style.overflow = ''; }
+    btn.addEventListener('click', function() { panel.classList.contains('open') ? closeMenu() : openMenu(); });
+    overlay.addEventListener('click', closeMenu);
+    panel.querySelectorAll('a').forEach(function(l) { l.addEventListener('click', closeMenu); });
+})();
+</script>
+
+</body>
+</html>

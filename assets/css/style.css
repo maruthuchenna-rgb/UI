@@ -1,0 +1,266 @@
+/* Custom scrollbar and aesthetics */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0d0d0d;
+}
+::-webkit-scrollbar-thumb {
+    background: #5D72D2;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #4A5BB2;
+}
+
+/* ============================================
+   GLOBAL OVERFLOW PREVENTION
+   ============================================ */
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+img {
+    max-width: 100%;
+}
+
+/* ============================================
+   MOBILE HAMBURGER BUTTON
+   ============================================ */
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    z-index: 1001;
+    background: transparent;
+    border: none;
+    padding: 4px;
+    flex-shrink: 0;
+}
+.mobile-menu-btn span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+}
+.mobile-menu-btn span + span {
+    margin-top: 5px;
+}
+.mobile-menu-btn.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.mobile-menu-btn.open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+.mobile-menu-btn.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ============================================
+   MOBILE SLIDE-IN NAV PANEL
+   ============================================ */
+.mobile-nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 998;
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.mobile-nav-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.mobile-nav-panel {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: 100vh;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    padding: 72px 28px 40px;
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+}
+.mobile-nav-panel.open {
+    right: 0;
+}
+
+/* Dark variant (index page) */
+.mobile-nav-panel.nav-dark {
+    background: #0D0B0A;
+    box-shadow: -10px 0 40px rgba(0,0,0,0.5);
+}
+.mobile-nav-panel.nav-dark nav a {
+    color: #d1d5db;
+    border-bottom-color: rgba(255,255,255,0.08);
+}
+.mobile-nav-panel.nav-dark nav a:hover,
+.mobile-nav-panel.nav-dark nav a.active {
+    color: #5D72D2;
+}
+.mobile-nav-panel.nav-dark .mobile-panel-actions a.login-link {
+    color: #d1d5db;
+}
+.mobile-nav-panel.nav-dark .mobile-panel-actions a.login-link:hover {
+    color: white;
+}
+
+/* Purple variant (about, blog, projects, contact, 404 pages) */
+.mobile-nav-panel.nav-purple {
+    background: #4A5BB2;
+    box-shadow: -10px 0 40px rgba(0,0,0,0.4);
+}
+.mobile-nav-panel.nav-purple nav a {
+    color: rgba(255,255,255,0.9);
+    border-bottom-color: rgba(255,255,255,0.15);
+}
+.mobile-nav-panel.nav-purple nav a:hover,
+.mobile-nav-panel.nav-purple nav a.active {
+    color: #fff;
+}
+.mobile-nav-panel.nav-purple .mobile-panel-actions a.login-link {
+    color: rgba(255,255,255,0.9);
+}
+
+/* Nav links inside panel */
+.mobile-nav-panel nav {
+    display: flex;
+    flex-direction: column;
+}
+.mobile-nav-panel nav a {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 13px 0;
+    border-bottom: 1px solid;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+}
+.mobile-nav-panel nav a:last-child {
+    border-bottom: none;
+}
+
+/* Action buttons at bottom of panel */
+.mobile-nav-panel .mobile-panel-actions {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.mobile-nav-panel .mobile-panel-actions a {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 11px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+/* ============================================
+   SHOW/HIDE BASED ON SCREEN SIZE
+   ============================================ */
+@media (max-width: 767px) {
+    .mobile-menu-btn {
+        display: flex !important;
+    }
+}
+@media (min-width: 768px) {
+    .mobile-menu-btn {
+        display: none !important;
+    }
+    .mobile-nav-panel,
+    .mobile-nav-overlay {
+        display: none !important;
+    }
+}
+
+/* ============================================
+   INDEX PAGE SPECIFIC MOBILE FIXES
+   ============================================ */
+@media (max-width: 767px) {
+    /* Hero heading */
+    .hero-heading {
+        font-size: 3rem !important;
+        line-height: 1 !important;
+    }
+
+    /* Hide Login text link in header to save space */
+    .header-login-hide {
+        display: none !important;
+    }
+
+    /* Impact section: hide small floating portrait */
+    .impact-floating-img {
+        display: none !important;
+    }
+
+    /* Services: hide service images on mobile */
+    .service-img-col {
+        display: none !important;
+    }
+
+    /* Blog section: fix right column spacing */
+    .blog-right-spacer {
+        display: none !important;
+    }
+    .blog-right-col {
+        gap: 2rem !important;
+    }
+
+    /* Contact banner: stack form above text on mobile */
+    .contact-banner-inner {
+        flex-direction: column !important;
+    }
+
+    /* Pricing: stack cards */
+    .pricing-stack {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Footer newsletter full width */
+    .footer-newsletter-wrap {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+@media (max-width: 640px) {
+    /* Section headings: prevent overflow */
+    .syne-section-h2 {
+        font-size: 2.2rem !important;
+        line-height: 1.05 !important;
+    }
+    /* About/Blog/Projects/Contact huge title */
+    .page-hero-title {
+        font-size: 3rem !important;
+        line-height: 1 !important;
+    }
+}
+
+/* ============================================
+   ABOUT PAGE: gallery scroll fix
+   ============================================ */
+.animate-scroll-gallery {
+    will-change: transform;
+}
